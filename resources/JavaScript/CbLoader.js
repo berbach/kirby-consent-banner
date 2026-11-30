@@ -212,10 +212,22 @@ const CbManager = function ()  {
     }
 
     /**
-     * Keeps Tab focus inside the dialog while it is modal (overlay layout).
+     * Keyboard inside the dialog:
+     * - Esc does what the visible X does (close resp. save in the compact
+     *   overlay). Without a visible X (small bottom banner) a decision is
+     *   needed, Esc does nothing there.
+     * - Tab stays inside the dialog: the backdrop blocks the page in every
+     *   layout, so keyboard users must not reach it either.
      */
     this.bannerKeydownHandler = (e) => {
-        if (e.key !== 'Tab' || this.banner?.getAttribute('aria-modal') !== 'true') return
+        if (e.key === 'Escape') {
+            if (this.closeButton && this.closeButton.offsetParent !== null) {
+                e.preventDefault()
+                this.handleCloseButton()
+            }
+            return
+        }
+        if (e.key !== 'Tab') return
         const focusable = this.getBannerFocusable()
         if (focusable.length === 0) return
         const first = focusable[0]
@@ -229,7 +241,7 @@ const CbManager = function ()  {
 
     /**
      * Moves focus into the dialog (announces the title via aria-labelledby) and
-     * installs the focus trap. The trap only engages while the banner is modal.
+     * installs the keyboard handling (Esc, focus trap).
      */
     this.focusBanner = () => {
         if (!this.banner) return
@@ -257,10 +269,9 @@ const CbManager = function ()  {
             "aria-label": this.bannerPreferences?.banner?.title || 'Cookie consent',
             "data-nosnippet": "true"
         });
-        // Overlay layout blocks the page → expose it as a modal dialog.
-        if (isOverlay || !this.isBottomLayout) {
-            this.banner.setAttribute('aria-modal', 'true');
-        }
+        // The backdrop blocks the page in every layout (also the small bottom
+        // banner) → always a modal dialog.
+        this.banner.setAttribute('aria-modal', 'true');
         document.querySelector('body').insertAdjacentElement('afterbegin', this.banner);
     }
 
