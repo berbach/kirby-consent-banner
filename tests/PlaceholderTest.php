@@ -127,4 +127,12 @@ final class PlaceholderTest extends TestCase
     {
         self::assertSame("a &lt;b&gt;<br>\nc", Placeholder::text(" a <b>\nc "));
     }
+
+    public function testTheHeadlineIsNoHeadingElement(): void
+    {
+        $html = Placeholder::build('Video', 'Text', 'yt1');
+
+        self::assertDoesNotMatchRegularExpression('/<h[1-6]/', $html);
+        self::assertStringContainsString('<p class="bb-consentbanner-placeholder-headline">Video</p>', $html);
+    }
 }

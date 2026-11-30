@@ -53,7 +53,9 @@ final class Placeholder
         $html = '<div class="' . self::escape($classes) . '"' . $component . $more . '>';
         $html .= '<div class="bb-consentbanner-placeholder-wrapper">';
         if ($headline !== '') {
-            $html .= '<h3 class="bb-consentbanner-placeholder-headline">' . $headlineEscaped . '</h3>';
+            // No heading element: the placeholder sits anywhere in the content,
+            // a fixed h3 would break the heading order of the page (e.g. h1 → h3)
+            $html .= '<p class="bb-consentbanner-placeholder-headline">' . $headlineEscaped . '</p>';
         }
         if ($componentId !== '') {
             $html .= '<div class="bb-consentbanner-component" data-cookiebanner-component="' . $idEscaped . '">'

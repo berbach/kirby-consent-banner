@@ -186,7 +186,7 @@ final class KirbyTest extends TestCase
         );
 
         self::assertStringContainsString('data-cookiebanner-component="' . $this->ids['youtube'] . '"', $html);
-        self::assertStringContainsString('>A video</h3>', $html);
+        self::assertStringContainsString('<p class="bb-consentbanner-placeholder-headline">A video</p>', $html);
         self::assertStringContainsString('Drittanbieter HTML wurde entfernt.', $html);
         self::assertStringNotContainsString('other.test', $html);
         self::assertStringContainsString('<iframe src="https://example.com/own"></iframe>', $html);

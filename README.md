@@ -38,6 +38,20 @@ speak German and English.*
 - Panel und Standardtexte auf **Deutsch und Englisch**, alle Texte je Sprache
   überschreibbar.
 
+## Barrierefreiheit
+
+- Der Banner ist in jedem Layout ein modaler Dialog (`role="dialog"`,
+  `aria-modal="true"`), denn die Sperrfläche blockiert die Seite immer. Beim
+  Öffnen bekommt er den Fokus, Tab und Shift+Tab bleiben im Dialog.
+- **Esc** wirkt wie das sichtbare X: Es schließt die Einstellungen (beim
+  kompakten Overlay speichert es wie das X). Im kleinen Banner unten gibt es kein
+  X, dort ist eine Entscheidung nötig und Esc tut nichts.
+- Nach dem Schließen springt der Fokus zurück auf den Link, der die Einstellungen
+  geöffnet hat (z. B. „Cookie-Einstellungen“ im Footer).
+- Die Überschrift eines Platzhalters ist ein `<p>`, kein `<h3>`: Der Platzhalter
+  steht irgendwo im Inhalt, eine feste Überschriften-Ebene würde die Gliederung
+  der Seite stören.
+
 ## Voraussetzungen
 
 | Komponente | Anforderung |
