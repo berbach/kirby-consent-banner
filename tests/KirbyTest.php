@@ -170,6 +170,28 @@ final class KirbyTest extends TestCase
         self::assertSame($html, (new Renderer($this->consentBanner))->process($html, 'html'));
     }
 
+    public function testTheInjectOptionCanLeaveOutSinglePages(): void
+    {
+        $feeds = $this->kirby->site()->createChild(['slug' => 'feeds', 'template' => 'feed-digest', 'content' => ['title' => 'Feeds']]);
+        $home = $this->kirby->site()->createChild(['slug' => 'home', 'template' => 'default', 'content' => ['title' => 'Home']]);
+        $kirby = new App([
+            'roots' => ['index' => $this->root],
+            'urls' => ['index' => 'https://example.com'],
+            'options' => [
+                'bb.consent-banner.language' => 'de',
+                'bb.consent-banner.inject' => fn(Page $page) => $page->intendedTemplate()->name() !== 'feed-digest',
+            ],
+        ]);
+        $consentBanner = ConsentBanner::instance($kirby);
+        $renderer = new Renderer($consentBanner);
+        $html = '<html><head></head><body></body></html>';
+
+        self::assertFalse($consentBanner->injects($feeds));
+        self::assertSame($html, $renderer->process($html, 'html', $feeds));
+        self::assertTrue($consentBanner->injects($home));
+        self::assertStringContainsString('id="bbBannerData"', $renderer->process($html, 'html', $home));
+    }
+
     public function testOtherContentTypesAndThePagesOfTheBannerStayUntouched(): void
     {
         $renderer = new Renderer($this->consentBanner);

@@ -113,7 +113,7 @@ final class Renderer
         if ($this->consentBanner->option('iframes', true) !== false) {
             $html = $this->replaceIframes($html);
         }
-        if ($this->consentBanner->option('inject', true) === false) {
+        if ($this->consentBanner->injects($page) === false) {
             return $html;
         }
         // The snippets are in the template already

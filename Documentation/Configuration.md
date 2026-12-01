@@ -219,11 +219,20 @@ Alle in `site/config/config.php`, mit dem Präfix `bb.consent-banner.`:
 | --- | --- | --- |
 | `language` | Sprache der Standardtexte auf einer Website mit nur einer Sprache, z. B. `'de'` | `null` (Englisch) |
 | `page` | ID der Banner-Seite | `'consent-banner'` |
-| `inject` | Stylesheet, Bootstrap, Daten und Script in jede HTML-Seite einfügen | `true` |
+| `inject` | Stylesheet, Bootstrap, Daten und Script in jede HTML-Seite einfügen: Bool oder Closure, die die Seite bekommt | `true` |
 | `iframes` | Iframes fremder Anbieter ersetzen | `true` |
 | `css` | Stylesheet des Plugins laden | `true` |
 | `database` | Datei des Protokolls | `site/logs/consent-banner/consent-log.sqlite` |
 | `nonce` | Nonce für Inline-Scripts: String oder Closure | `null` |
+
+Einzelne Seiten ohne Banner, z. B. eine Seite ohne Tracking:
+
+```php
+'bb.consent-banner.inject' => fn (Kirby\Cms\Page $page) => $page->intendedTemplate()->name() !== 'feed-digest',
+```
+
+Iframes fremder Anbieter werden dort trotzdem ersetzt, lassen sich ohne Banner
+aber nicht freischalten.
 
 Mit `inject => false` kommen die Teile über Snippets ins Template:
 
