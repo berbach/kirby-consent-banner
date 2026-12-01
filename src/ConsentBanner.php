@@ -327,6 +327,20 @@ final class ConsentBanner
     }
 
     /**
+     * Whether the banner goes into the HTML of the page: the option "inject"
+     * is a bool or a closure that gets the page, e.g. to leave out pages
+     * without tracking.
+     */
+    public function injects(?Page $page = null): bool
+    {
+        $inject = $this->option('inject', true);
+        if ($inject instanceof \Closure) {
+            return $page === null || $inject($page) !== false;
+        }
+        return $inject !== false;
+    }
+
+    /**
      * The nonce for inline scripts, if the site sends a content security
      * policy: the option "nonce" is a string or a closure.
      */
