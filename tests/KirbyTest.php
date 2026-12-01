@@ -237,6 +237,22 @@ final class KirbyTest extends TestCase
         self::assertNull($action->payload(['hash' => '0123abcd-01234-01234-01234-012345678', 'services' => ['made-up' => ['consent' => true]]]));
     }
 
+    public function testStoringADecisionDeletesExpiredEntries(): void
+    {
+        $now = 2_000_000_000;
+        $log = $this->consentBanner->log();
+        $services = [$this->ids['youtube'] => ['title' => 'YouTube', 'consent' => true, 'groupId' => '', 'groupName' => 'Media']];
+        // The banner of the test keeps a consent for 730 days
+        $log->save('old00000-00000', 1, $services, $now - 731 * 86400);
+        $log->save('kept0000-00000', 1, $services, $now - 729 * 86400);
+
+        (new SaveAction($this->consentBanner))->store(['hash' => 'new00000-00000', 'version' => 1, 'services' => $services], $now);
+
+        self::assertNull($log->findByKey('old00000-00000'));
+        self::assertNotNull($log->findByKey('kept0000-00000'));
+        self::assertNotNull($log->findByKey('new00000-00000'));
+    }
+
     public function testAChangeCountsTheVersionUp(): void
     {
         $version = $this->consentBanner->version();

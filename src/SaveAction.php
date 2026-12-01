@@ -38,11 +38,25 @@ final class SaveAction
             return self::json(['error' => 'Invalid payload'], 400);
         }
         try {
-            $this->consentBanner->log()->save($payload['hash'], $payload['version'], $payload['services']);
+            $this->store($payload);
         } catch (Throwable) {
             return self::json(['error' => 'The consent could not be logged'], 500);
         }
         return self::json(['success' => true]);
+    }
+
+    /**
+     * Logs the decision and deletes the entries older than the lifetime of a
+     * consent: the log keeps nothing longer than the privacy policy says,
+     * also when nobody opens it in the Panel.
+     *
+     * @param array{hash: string, version: int, services: array<string, array{title: string, consent: bool, groupId: string, groupName: string}>} $payload
+     */
+    public function store(array $payload, ?int $time = null): void
+    {
+        $log = $this->consentBanner->log();
+        $log->save($payload['hash'], $payload['version'], $payload['services'], $time);
+        $log->deleteExpired($this->consentBanner->lifetimeUserConsent(), $time);
     }
 
     /**
