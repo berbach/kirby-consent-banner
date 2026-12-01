@@ -201,8 +201,10 @@ nennen können. Eine neue Entscheidung desselben Besuchers ersetzt seine Zeile.
 - Die Datei liegt unter `site/logs/consent-banner/consent-log.sqlite`. Sie
   gehört nicht ins Repository und nicht ins Deployment, aber in die
   Datensicherung.
-- Die Ansicht im Panel sucht nach der vollständigen User-ID und löscht beim
-  Öffnen Einträge, die älter sind als die Laufzeit der Einwilligung.
+- Einträge, die älter sind als die Laufzeit der Einwilligung, werden bei jeder
+  neuen Entscheidung eines Besuchers und beim Öffnen der Ansicht im Panel
+  gelöscht.
+- Die Ansicht im Panel sucht nach der vollständigen User-ID.
 - Die Route nimmt nur Components des Banners an, kürzt Texte und begrenzt die
   Größe der Anfrage.
 
